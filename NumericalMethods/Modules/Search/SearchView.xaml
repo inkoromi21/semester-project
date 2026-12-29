@@ -3,17 +3,13 @@
  xmlns:plot="clr-namespace:NumericalMethods.Newton">
  <UserControl.Resources>
   <Style TargetType="Button" BasedOn="{StaticResource ActionButton}"/>
-  <Style TargetType="TextBox">
-   <Setter Property="Height" Value="32"/>
-   <Setter Property="Padding" Value="8,4"/>
-   <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Style TargetType="TextBox" BasedOn="{StaticResource Field}">
    <Setter Property="Margin" Value="0,3,0,7"/>
-   <Setter Property="BorderBrush" Value="#B7C2CF"/>
    <EventSetter Event="TextChanged" Handler="Changed"/>
   </Style>
  </UserControl.Resources>
- <Grid Margin="16,8,16,16">
-  <Grid.ColumnDefinitions><ColumnDefinition Width="318"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Grid Style="{StaticResource WorkspaceGrid}">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="{StaticResource ParameterWidth}"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
   <Border Style="{StaticResource Panel}" Padding="0">
    <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="16,12">
@@ -43,15 +39,6 @@
      <TextBlock Text="Результаты" Style="{StaticResource Heading}" Margin="0,12,0,5"/>
      <TextBlock x:Name="Answer" TextWrapping="Wrap" FontWeight="SemiBold"/>
      <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="#485565" Margin="0,4,0,6"/>
-     <DataGrid x:Name="History" IsReadOnly="True" AutoGenerateColumns="False" MaxHeight="186" HeadersVisibility="Column"
-       SelectionChanged="Selected" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False"
-       GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#DFE4EC" Background="White" BorderBrush="#CDD4DF" RowHeight="26">
-      <DataGrid.Columns>
-       <DataGridTextColumn Header="Шаг" Binding="{Binding Index}" Width="44"/>
-       <DataGridTextColumn Header="x" Binding="{Binding X}" Width="*"/>
-       <DataGridTextColumn Header="f(x)" Binding="{Binding Y}" Width="*"/>
-      </DataGrid.Columns>
-     </DataGrid>
     </StackPanel>
    </ScrollViewer>
   </Border>

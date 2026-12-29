@@ -1,4 +1,4 @@
-<UserControl x:Class="Mnk.App.LeastSquaresView"
+<UserControl xmlns:ui="clr-namespace:NumericalMethods" x:Class="Mnk.App.LeastSquaresView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Mnk.App.Controls"
@@ -6,54 +6,20 @@
   <UserControl.Resources><ResourceDictionary Source="/Modules/LeastSquares/Resources/AppStyles.xaml"/></UserControl.Resources>
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
       <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
-    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource PanelBorderBrush}"
-        Background="{StaticResource SurfaceBrush}">
-      <Menu MinHeight="32.33" Padding="22,0,0,0" Background="Transparent" FontSize="15">
-        <Menu.Resources>
-          <Style TargetType="MenuItem">
-            <Style.Triggers>
-              <Trigger Property="Role" Value="TopLevelHeader">
-                <Setter Property="Margin" Value="0,0,12,0"/>
-              </Trigger>
-              <Trigger Property="Role" Value="TopLevelItem">
-                <Setter Property="Margin" Value="0,0,12,0"/>
-              </Trigger>
-            </Style.Triggers>
-          </Style>
-        </Menu.Resources>
-        <MenuItem Header="Файл">
-          <MenuItem Header="Импорт из Excel" Command="{Binding ImportExcelCommand}"/>
-          <MenuItem Header="Импорт из Google Таблиц" Command="{Binding ImportGoogleSheetsCommand}"/>
-        </MenuItem>
-        <MenuItem Header="Справка">
-          <MenuItem StaysOpenOnClick="True">
-            <MenuItem.Header>
-              <TextBlock>
-                <Run Text="Новая строка появляется при вводе координаты"/><LineBreak/>
-                <Run Text="Delete — удалить выбранные точки"/><LineBreak/>
-                <Run Text="Ctrl+V — вставить точки"/>
-              </TextBlock>
-            </MenuItem.Header>
-          </MenuItem>
-        </MenuItem>
-      </Menu>
-    </Border>
-    <ScrollViewer Grid.Row="1" x:Name="workspaceView" VerticalScrollBarVisibility="Disabled"
+    <ScrollViewer Grid.Row="0" x:Name="workspaceView" VerticalScrollBarVisibility="Disabled"
         HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"
         VerticalContentAlignment="Stretch" Focusable="False">
-      <Grid MinWidth="900" Margin="28,14.67,16,15.33">
+      <Grid Style="{StaticResource WorkspaceGrid}">
         <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="337.33"/>
-          <ColumnDefinition Width="14.67"/>
+          <ColumnDefinition Width="{StaticResource ParameterWidth}"/>
+          <ColumnDefinition Width="14"/>
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <Border Grid.Column="1" HorizontalAlignment="Left" BorderThickness="1,0,0,0"
-            BorderBrush="{StaticResource SidebarRailBrush}" IsHitTestVisible="False"/>
-        <ScrollViewer x:Name="sidebarView" VerticalScrollBarVisibility="Auto"
+        <Border Style="{StaticResource Panel}" Padding="0">
+                <ScrollViewer x:Name="sidebarView" VerticalScrollBarVisibility="Auto"
             HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
           <ScrollViewer.Resources>
             <Style TargetType="ScrollBar" BasedOn="{StaticResource SidebarScrollBar}"/>
@@ -62,8 +28,8 @@
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*" MaxWidth="320"/>
             </Grid.ColumnDefinitions>
-            <StackPanel x:Name="sidebarContent">
-              <TextBlock Text="Исходные данные" Style="{StaticResource ParametersHeading}" Margin="0,0,0,2"/>
+            <StackPanel x:Name="sidebarContent" Margin="16,12">
+              <TextBlock Text="Исходные данные" Style="{StaticResource Heading}" Margin="0,0,0,2"/>
               <Border Style="{StaticResource PointTableFrame}">
                 <DataGrid x:Name="PointDataGrid" Style="{StaticResource PointTable}" ItemsSource="{Binding Rows}"
                     AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
@@ -87,10 +53,10 @@
                   <DataGrid.Columns>
                     <DataGridTextColumn Header="№" Width="46.67" IsReadOnly="True"
                         ElementStyle="{StaticResource PointNumberText}" Binding="{Binding RowNumber, Mode=OneWay}"/>
-                    <DataGridTextColumn Header="X" Width="*" MinWidth="114" ElementStyle="{StaticResource PointCellText}"
+                    <DataGridTextColumn Header="X" Width="*" MinWidth="98" ElementStyle="{StaticResource PointCellText}"
                         Binding="{Binding X, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         CellStyle="{StaticResource PointXCell}" EditingElementStyle="{StaticResource CoordinateEditor}"/>
-                    <DataGridTextColumn Header="Y" Width="*" MinWidth="114" ElementStyle="{StaticResource PointCellText}"
+                    <DataGridTextColumn Header="Y" Width="*" MinWidth="98" ElementStyle="{StaticResource PointCellText}"
                         Binding="{Binding Y, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         CellStyle="{StaticResource PointYCell}" EditingElementStyle="{StaticResource CoordinateEditor}"/>
                   </DataGrid.Columns>
@@ -104,22 +70,21 @@
                   <ColumnDefinition Width="9.33"/>
                   <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Button Content="Генерация точек" Command="{Binding GeneratePointsCommand}"
-                    Style="{StaticResource SidebarButton}"/>
-                <Button Grid.Column="2" Content="Импорт данных ▾" Click="OnOpenImportMenu"
-                    Style="{StaticResource SidebarButton}">
-                  <Button.ContextMenu>
-                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                <Button Content="Генерация точек" Padding="4" Command="{Binding GeneratePointsCommand}"
+                    Style="{StaticResource ActionButton}"/>
+                <ui:MenuButton Grid.Column="2" Content="Импорт данных" Style="{StaticResource DropDownButton}">
+                                <ui:MenuButton.ContextMenu>
+                                    <ContextMenu DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
                       <MenuItem Header="Импорт из Excel" Command="{Binding ImportExcelCommand}"/>
                       <MenuItem Header="Импорт из Google Таблиц" Command="{Binding ImportGoogleSheetsCommand}"/>
                     </ContextMenu>
-                  </Button.ContextMenu>
-                </Button>
+                  </ui:MenuButton.ContextMenu>
+                            </ui:MenuButton>
               </Grid>
               <Label Content="Знаков после запятой (0–15)" Target="{Binding ElementName=digitsText}"
-                  FontSize="15.33" Foreground="{StaticResource TextBrush}" Margin="0,0,0,4"/>
+                  FontSize="14" Foreground="{StaticResource TextBrush}" Margin="0,0,0,4"/>
               <TextBox x:Name="digitsText" Text="{Binding DecimalPlacesText, UpdateSourceTrigger=PropertyChanged}"
-                  Style="{StaticResource DecimalPlacesInput}" Margin="0,0,0,9.33"
+                  Style="{StaticResource Field}" Margin="0,0,0,9.33"
                   ToolTip="{Binding PrecisionError}"
                   AutomationProperties.Name="Количество знаков после запятой"/>
               <Grid>
@@ -128,12 +93,12 @@
                   <ColumnDefinition Width="9.33"/>
                   <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Button x:Name="solveButton" Content="Рассчитать" Style="{StaticResource SidebarPrimaryButton}"
+                <Button x:Name="solveButton" Content="Рассчитать" Style="{StaticResource Primary}"
                     Command="{Binding CalculateCommand}"/>
-                <Button x:Name="clearButton" Grid.Column="2" Content="Очистить" Style="{StaticResource SidebarButton}"
+                <Button x:Name="clearButton" Grid.Column="2" Content="Очистить" Style="{StaticResource ActionButton}"
                     Command="{Binding ClearCommand}"/>
               </Grid>
-              <TextBlock Text="Результаты" Style="{StaticResource ResultsHeading}" Margin="0,5,0,6"/>
+              <TextBlock Text="Результаты" Style="{StaticResource Heading}" Margin="0,5,0,6"/>
               <StackPanel x:Name="mainResultsPanel">
                 <Border Style="{StaticResource ResultCard}">
                   <StackPanel>
@@ -183,26 +148,26 @@
             </StackPanel>
           </Grid>
         </ScrollViewer>
-        <Border Grid.Column="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource PlotBorderBrush}"
-            BorderThickness="1" CornerRadius="6" Padding="11,8.33,11,15.67">
-          <Grid>
+        </Border>
+            <Border Grid.Column="2" Style="{StaticResource Panel}">
+                <Grid>
             <Grid.RowDefinitions>
               <RowDefinition Height="Auto"/>
               <RowDefinition Height="*"/>
               <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Grid Margin="9,0,5.33,0">
+            <Grid Margin="0">
               <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="35*" MinWidth="156"/>
                 <ColumnDefinition Width="65*" MinWidth="130"/>
                 <ColumnDefinition Width="Auto"/>
               </Grid.ColumnDefinitions>
-              <TextBlock Text="Аппроксимация" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+              <TextBlock Text="Аппроксимация" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
               <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Ellipse Width="8" Height="8" Margin="0,0,5,0" Fill="{StaticResource ObservationsPlotBrush}"/>
                 <TextBlock Text="Исходные точки" FontSize="14.67"/>
               </StackPanel>
-              <Button Grid.Column="2" Width="144" Height="26.67" Padding="4,2" FontSize="15"
+              <Button Grid.Column="2" Style="{StaticResource ActionButton}"
                   VerticalAlignment="Center" Content="Сброс масштаба" Command="{Binding ResetGraphViewCommand}"/>
             </Grid>
             <controls:ApproximationPlot Grid.Row="1" x:Name="approximationPlot" Margin="18,2,8,0"/>
@@ -252,7 +217,7 @@
         </Border>
       </Grid>
     </ScrollViewer>
-    <TextBlock x:Name="StatusText" Grid.Row="2" Margin="28,0,16,6" MinHeight="20"
+    <TextBlock x:Name="StatusText" Visibility="Collapsed" Grid.Row="1" Margin="16,0,16,6"
         TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
         AutomationProperties.LiveSetting="Polite"/>
   </Grid>

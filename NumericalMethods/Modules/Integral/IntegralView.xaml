@@ -10,51 +10,8 @@
       <Setter Property="Margin" Value="0,0,0,6"/>
       <Setter Property="Foreground" Value="#374151"/>
     </Style>
-    <Style TargetType="TextBox">
-      <Setter Property="Height" Value="38"/>
-      <Setter Property="Padding" Value="10,6"/>
-      <Setter Property="VerticalContentAlignment" Value="Center"/>
-      <Setter Property="Background" Value="White"/>
-      <Setter Property="BorderBrush" Value="#C9CED6"/>
-      <Setter Property="BorderThickness" Value="1"/>
-    </Style>
-    <Style TargetType="Button">
-      <Setter Property="Height" Value="38"/>
-      <Setter Property="Padding" Value="14,7"/>
-      <Setter Property="Background" Value="White"/>
-      <Setter Property="Foreground" Value="#20252B"/>
-      <Setter Property="BorderBrush" Value="#C9CED6"/>
-      <Setter Property="BorderThickness" Value="1"/>
-      <Setter Property="Cursor" Value="Hand"/>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="Button">
-            <Border x:Name="buttonBorder" Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"
-                Padding="{TemplateBinding Padding}">
-              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
-                  RecognizesAccessKey="True"/>
-            </Border>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="buttonBorder" Property="Opacity" Value="0.8"/>
-              </Trigger>
-              <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="buttonBorder" Property="Opacity" Value="0.6"/>
-              </Trigger>
-              <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Opacity" Value="0.4"/>
-              </Trigger>
-              <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter TargetName="buttonBorder" Property="BorderBrush" Value="#2563EB"/>
-                <Setter TargetName="buttonBorder" Property="BorderThickness" Value="2"/>
-              </Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
-    </Style>
+    <Style TargetType="TextBox" BasedOn="{StaticResource Field}"/>
+    <Style TargetType="Button" BasedOn="{StaticResource ActionButton}"/>
     <Style x:Key="MethodSwitch" TargetType="RadioButton">
       <Setter Property="Height" Value="38"/>
       <Setter Property="Padding" Value="10,6"/>
@@ -93,15 +50,16 @@
       </Setter>
     </Style>
   </UserControl.Resources>
-  <Grid Margin="18">
+  <Grid Style="{StaticResource WorkspaceGrid}">
     <Grid.ColumnDefinitions>
-      <ColumnDefinition Width="300"/>
-      <ColumnDefinition Width="20"/>
+      <ColumnDefinition Width="{StaticResource ParameterWidth}"/>
+      <ColumnDefinition Width="14"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
+    <Border Style="{StaticResource Panel}" Padding="0">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="sidebarView">
-      <StackPanel Margin="6,4,8,4" x:Name="sidebarContent">
-        <TextBlock Text="Параметры" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,10"/>
+      <StackPanel Margin="16,12" x:Name="sidebarContent">
+        <TextBlock Text="Параметры" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
         <Label Content="Функция f(x)" Target="{Binding ElementName=formulaText}"/>
         <TextBox x:Name="formulaText" Text="x^2+2*x-6" Margin="0,0,0,10"
             TextChanged="OnInputChanged"/>
@@ -141,10 +99,10 @@
         </StackPanel>
         <StackPanel Margin="0,0,0,12">
             <DockPanel Margin="0,0,0,5">
-              <Button x:Name="generateButton" DockPanel.Dock="Right" Width="27" Height="22"
-                  Padding="0" Content="↻" ToolTip="Случайный пример" Click="OnGenerateClick"
+              <Button x:Name="generateButton" DockPanel.Dock="Right" Width="90"
+                  Padding="0" Content="Пример" ToolTip="Случайный пример" Click="OnGenerateClick"
                   AutomationProperties.Name="Случайный пример"/>
-              <Label Content="Методы" Margin="0"/>
+              <Label Content="Методы" VerticalAlignment="Center" Margin="0"/>
             </DockPanel>
             <CheckBox x:Name="leftRectangleBox" Content="Левые прямоугольники" Checked="OnInputChanged" Unchecked="OnInputChanged" />
             <CheckBox x:Name="rightRectangleBox" Content="Правые прямоугольники" Checked="OnInputChanged" Unchecked="OnInputChanged" />
@@ -158,13 +116,12 @@
         <Grid>
           <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
           <Button x:Name="solveButton" Content="Рассчитать" Click="OnSolveClick"
-              IsDefault="True" Background="#0969DA" Foreground="White"
-              BorderBrush="#0969DA" FontWeight="SemiBold"/>
+              IsDefault="True" Style="{StaticResource Primary}"/>
           <Button x:Name="clearButton" Grid.Column="2" Content="Очистить" Click="OnClearClick"/>
           <Button x:Name="cancelButton" Grid.ColumnSpan="3" Content="Отменить" Click="OnCancelClick"
               Visibility="Collapsed"/>
         </Grid>
-        <TextBlock Text="Результаты" FontSize="18" FontWeight="SemiBold" Margin="0,16,0,8"/>
+        <TextBlock Text="Результаты" Style="{StaticResource Heading}" Margin="0,16,0,8"/>
         <StackPanel x:Name="mainResultsPanel">
           <Border x:Name="leftResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
               CornerRadius="5" Padding="8" Margin="0,0,0,6" Visibility="Collapsed">
@@ -205,8 +162,13 @@
             Margin="0,6,0,0" AutomationProperties.LiveSetting="Assertive"/>
       </StackPanel>
     </ScrollViewer>
-    <Border Grid.Column="2" Background="White" BorderBrush="#D5D9DF"
-        BorderThickness="1" CornerRadius="5" Padding="10">
+    </Border>
+    <Border Grid.Column="2" Style="{StaticResource Panel}">
+      <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+          <Button DockPanel.Dock="Right" Content="Сброс масштаба" Click="ResetPlot"/>
+          <TextBlock Text="График функции" Style="{StaticResource Heading}" VerticalAlignment="Center"/>
+        </DockPanel>
       <Grid>
         <Grid.RowDefinitions>
           <RowDefinition Height="*"/>
@@ -253,6 +215,7 @@
           </Grid>
         </Border>
       </Grid>
+      </DockPanel>
     </Border>
   </Grid>
 </UserControl>

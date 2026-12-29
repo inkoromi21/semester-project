@@ -66,4 +66,28 @@
    </Setter.Value>
   </Setter>
  </Style>
+ <GridLength x:Key="ParameterWidth">340</GridLength>
+ <Style x:Key="WorkspaceGrid" TargetType="Grid">
+  <Setter Property="Margin" Value="16,8,16,16"/>
+ </Style>
+ <Style x:Key="Field" TargetType="TextBox">
+  <Setter Property="MinHeight" Value="34"/>
+  <Setter Property="Padding" Value="8,4"/>
+  <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="BorderBrush" Value="#B7C2CF"/>
+ </Style>
+ <Style x:Key="DropDownButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+  <Setter Property="Padding" Value="6,4"/>
+  <Setter Property="ContentTemplate">
+   <Setter.Value>
+    <DataTemplate>
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="{Binding}"/>
+      <Path Margin="8,0,0,0" VerticalAlignment="Center" Data="M0,0 L5,5 10,0"
+            Stroke="#20252B" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+     </StackPanel>
+    </DataTemplate>
+   </Setter.Value>
+  </Setter>
+ </Style>
 </ResourceDictionary>

@@ -6,7 +6,6 @@
   <Border x:Name="Sidebar" Width="266" Background="White" BorderThickness="0,0,1,0" BorderBrush="#D7DDE4" ClipToBounds="True">
    <DockPanel Margin="0,6" TextElement.FontSize="16">
     <Button x:Name="MenuToggle" DockPanel.Dock="Top" Style="{StaticResource Navigation}" Tag="{StaticResource menu}" ToolTip="Свернуть или раскрыть меню" AutomationProperties.Name="Меню" Click="Toggle"/>
-    <StackPanel DockPanel.Dock="Bottom" x:Name="Footer"/>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
      <StackPanel x:Name="Sections"/>
     </ScrollViewer>

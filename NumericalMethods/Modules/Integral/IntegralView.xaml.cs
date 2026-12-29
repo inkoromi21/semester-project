@@ -291,4 +291,5 @@ public partial class IntegralView : UserControl {
   }
 
   private static string Format(double value) => value.ToString("G15", Russian);
+  private void ResetPlot(object sender, RoutedEventArgs e) => plotSurface.ResetView();
 }

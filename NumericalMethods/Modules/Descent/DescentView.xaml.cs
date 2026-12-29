@@ -149,11 +149,4 @@ public partial class DescentView : UserControl
     void Next(object sender, RoutedEventArgs e) { Pause(); Move(1); }
     void Reset(object sender, RoutedEventArgs e) => Plot.Reset();
     void TopView(object sender, RoutedEventArgs e) => Plot.Reset(true);
-
-    void Help(object sender, RoutedEventArgs e) => MessageBox.Show(Window.GetWindow(this),
-        "По каждой оси X, Y, Z программа идёт с шагом h до первой пробы без улучшения. В интервале от −h до +h вокруг лучшей точки она уточняет минимум методом золотого сечения до ширины ε.\n\n" +
-        "Поиск завершается, когда расстояние между точками до и после полного цикла строго меньше ε. При достижении лимита показан промежуточный результат.\n\n" +
-        "Формула: x, y, z, pi, e, +, −, *, /, ^, скобки, sin, cos, tan (радианы), abs, sqrt, exp, ln, log (натуральный). Умножение пишите явно, например 2*x^2 + y^2 + z^2.\n\n" +
-        "Высота и цвет поверхности показывают f(x, y, z) при текущем Z. При изменении Z поверхность перестраивается. Оранжевая линия показывает проекцию пройденного пути на текущую поверхность.\n\n" +
-        "Пуск показывает движение точки по траектории. Слева всегда показан итог.", "Метод покоординатного спуска");
 }

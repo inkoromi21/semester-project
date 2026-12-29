@@ -85,9 +85,7 @@ public sealed class IntegralPlot : FrameworkElement {
       return;
     }
     if (e.ClickCount == 2 && fitted is not null) {
-      requestedView = fitted;
-      view = fitted.withEqualScale(plotArea.Width, plotArea.Height);
-      InvalidateVisual();
+      ResetView();
       e.Handled = true;
       return;
     }
@@ -96,6 +94,13 @@ public sealed class IntegralPlot : FrameworkElement {
     CaptureMouse();
     Cursor = Cursors.ScrollAll;
     e.Handled = true;
+  }
+
+  public void ResetView() {
+    if (fitted is null) return;
+    requestedView = fitted;
+    view = fitted.withEqualScale(plotArea.Width, plotArea.Height);
+    InvalidateVisual();
   }
 
   protected override void OnMouseMove(MouseEventArgs e) {

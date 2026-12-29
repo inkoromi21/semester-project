@@ -10,6 +10,7 @@ public partial class SearchView : UserControl
 {
     private readonly SearchMethod method;
     private CancellationTokenSource? active;
+    private int selectedStep = -1;
     private IReadOnlyList<SearchStep> steps = [];
 
     public SearchView(SearchMethod method)
@@ -33,8 +34,7 @@ public partial class SearchView : UserControl
             Minimum.IsChecked == true || Maximum.IsChecked == true ? "Границы поиска" : "Касательная";
         Answer.Text = Status.Text = "";
         steps = [];
-        History.ItemsSource = null;
-        History.Visibility = Visibility.Collapsed;
+        selectedStep = -1;
         Plot.clear();
         UpdateStep();
     }
@@ -65,8 +65,6 @@ public partial class SearchView : UserControl
             Answer.Text = result.Success ? $"{title}   x ≈ {result.X.ToString("F"+digits)}\nf(x) ≈ {result.Y:G9}" : "Решение не подтверждено";
             Status.Text = result.Message;
             steps = session.Steps;
-            History.ItemsSource = steps.Select((s,i) => new { Index=i, X=s.X.ToString("G9"), Y=s.Y.ToString("G9") }).ToArray();
-            History.Visibility = steps.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             Plot.Display(session,result.Success);
             SelectStep(steps.Count-1);
         }
@@ -83,13 +81,13 @@ public partial class SearchView : UserControl
     private void SelectStep(int index)
     {
         if (steps.Count == 0) return;
-        History.SelectedIndex = Math.Clamp(index,0,steps.Count-1);
-        if (History.IsLoaded) History.ScrollIntoView(History.SelectedItem);
+        selectedStep = Math.Clamp(index,0,steps.Count-1);
+        UpdateStep();
     }
 
     private void UpdateStep()
     {
-        int i = History.SelectedIndex;
+        int i = selectedStep;
         Back.IsEnabled = i > 0;
         Forward.IsEnabled = End.IsEnabled = i >= 0 && i < steps.Count-1;
         Plot.showStep(i);
@@ -101,7 +99,9 @@ public partial class SearchView : UserControl
         if (s.Left != null)
             Details.Text += $"   [{s.Left:G15}, {s.Right:G15}]\nx₁ = {s.X:G15}" +
                 (s.Second == null ? "" : $"    x₂ = {s.Second:G15}");
-        else if (Plot.input?.Tangents == true)
+        else
+            Details.Text += $"\nx = {s.X:G15}    f(x) = {s.Y:G8}";
+        if (Plot.input?.Tangents == true)
             Details.Text += $"    f′(x) = {Plot.input.Bounds!.derivatives(s.X).first:G8}";
     }
 
@@ -122,10 +122,9 @@ public partial class SearchView : UserControl
 
     public void Stop() => active?.Cancel();
     private void CancelClick(object sender,RoutedEventArgs e) => Stop();
-    private void Selected(object sender,SelectionChangedEventArgs e) => UpdateStep();
     private void Reset(object sender,RoutedEventArgs e) => Plot.Reset();
-    private void Previous(object sender,RoutedEventArgs e) => SelectStep(History.SelectedIndex-1);
-    private void Next(object sender,RoutedEventArgs e) => SelectStep(History.SelectedIndex+1);
+    private void Previous(object sender,RoutedEventArgs e) => SelectStep(selectedStep-1);
+    private void Next(object sender,RoutedEventArgs e) => SelectStep(selectedStep+1);
     private void Last(object sender,RoutedEventArgs e) => SelectStep(steps.Count-1);
     private void Clear(object sender,RoutedEventArgs e)
     {

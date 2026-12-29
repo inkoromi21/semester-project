@@ -174,6 +174,9 @@ internal sealed class ScottPlotPresenter
 internal sealed class ScottPlotStyle(FrameworkElement resources)
 {
     private const string FontName = "Segoe UI";
+    internal static string FormatTick(double value) =>
+        value == 0 ? "0" : value.ToString("G15", TickCulture).Replace('-', '−');
+
     private static readonly CultureInfo TickCulture = CultureInfo.GetCultureInfo("ru-RU");
 
     private readonly Color surface = ReadColor(resources, "SurfaceBrush", System.Windows.Media.Colors.White);
@@ -256,7 +259,7 @@ internal sealed class ScottPlotStyle(FrameworkElement resources)
     private static NumericAutomatic CreateTicks(float minimumSpacing) => new()
     {
         MinimumTickSpacing = minimumSpacing,
-        LabelFormatter = value => value == 0 ? "0" : value.ToString("G", TickCulture).Replace('-', '−'),
+        LabelFormatter = FormatTick,
     };
 
     private static Color ReadColor(FrameworkElement resources, string key, System.Windows.Media.Color fallback)

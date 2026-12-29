@@ -39,16 +39,6 @@ public partial class LeastSquaresView : UserControl
     private void OnViewModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs args) =>
         UpdateStatus();
 
-    private void OnOpenImportMenu(object sender, RoutedEventArgs args)
-    {
-        if (sender is Button button && button.ContextMenu is { } menu)
-        {
-            menu.PlacementTarget = button;
-            menu.Placement = PlacementMode.Bottom;
-            menu.IsOpen = true;
-        }
-    }
-
     private bool CommitPointEdit() =>
         PointDataGrid.CommitEdit(DataGridEditingUnit.Cell, true)
         && PointDataGrid.CommitEdit(DataGridEditingUnit.Row, true);
@@ -248,6 +238,7 @@ public partial class LeastSquaresView : UserControl
     private void ShowStatus(string? text)
     {
         StatusText.Text = text ?? string.Empty;
+        StatusText.Visibility = string.IsNullOrWhiteSpace(text) ? Visibility.Collapsed : Visibility.Visible;
     }
 
     internal static string FormatLocation(string message, int? rowNumber, string? column)

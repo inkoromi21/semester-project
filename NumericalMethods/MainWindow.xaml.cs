@@ -30,12 +30,10 @@ public partial class MainWindow : Window
         AddSection("МНК", "chart-scatter");
         AddSection("СЛАУ", "grid-3x3");
         AddSection("Покоординатный спуск", "axis-3d");
-        AddSection("Справка", "circle-question-mark");
-        AddSection("О программе", "info");
         Sidebar.SizeChanged += (_, e) =>
         {
             if (!e.HeightChanged) return;
-            double height = Math.Clamp(Math.Floor((Sidebar.ActualHeight-16)/12)-4,28,44);
+            double height = Math.Clamp(Math.Floor((Sidebar.ActualHeight-16)/(buttons.Count + 1))-4,28,44);
             MenuToggle.Height = height;
             foreach (var button in buttons) button.Height = height;
         };
@@ -49,7 +47,7 @@ public partial class MainWindow : Window
             Tag = FindResource(icon), Content = title, ToolTip = title };
         button.Click += (_, _) => Select(index);
         buttons.Add(button);
-        (index < 9 ? Sections : Footer).Children.Add(button);
+        Sections.Children.Add(button);
     }
 
     private void Toggle(object sender, RoutedEventArgs e) => Expand(!expanded);
@@ -87,7 +85,7 @@ public partial class MainWindow : Window
             6 => new Mnk.App.LeastSquaresView(),
             7 => new SlauLab.App.LinearSystemsView(),
             8 => new DescentLab.DescentView(),
-            _ => Information(index == 10)
+            _ => throw new ArgumentOutOfRangeException(nameof(index))
         };
         string heading = index switch
         {
@@ -124,25 +122,5 @@ public partial class MainWindow : Window
                 case SlauLab.App.LinearSystemsView systems: systems.Shutdown(); break;
             }
         };
-    }
-
-    private static FrameworkElement Information(bool about)
-    {
-        using var reader = new System.IO.StreamReader(typeof(App).Assembly.GetManifestResourceStream("LucideLicense")!);
-        string text = about ? "Численные методы\nСеместровая работа по программированию · .NET 10 и WPF\n\nЗначки Lucide · lucide.dev\n\n" + reader.ReadToEnd() :
-            """
-            Выберите метод слева. Меню можно раскрыть верхней кнопкой. Данные разделов сохраняются до закрытия окна.
-
-            В сортировках введите числа или импортируйте CSV, TXT, XLSX либо открытую Google Таблицу. Для анимации выберите до 49 чисел. Для BOGO задайте предел перестановок.
-
-            Для дихотомии, золотого сечения и Ньютона введите, например, x^2-2 на [0, 2]. Используйте * для умножения. Точность задаётся числом знаков. При нескольких решениях сузьте интервал. Проверка на сетке может пропустить корень без смены знака. Колесо меняет масштаб, перетаскивание смещает график. Выберите строку для просмотра шага.
-
-            Для интеграла выберите методы и точность или количество разбиений. Для метода Симпсона задайте чётное число разбиений.
-
-            В МНК заполните таблицу точек или используйте генератор. Сравните модели, переключая их видимость. В СЛАУ задайте размер от 2 до 50 и заполните расширенную матрицу. Для доступа к закрытым Google Таблицам в СЛАУ нужен файл %LOCALAPPDATA%\SlauLab\Google\client.json.
-
-            В покоординатном спуске задайте начальную точку и положительный шаг. Допуск задаёт ширину интервала уточнения и порог перемещения за полный цикл. Найденный минимум может зависеть от начальной точки.
-            """;
-        return new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(18), LineHeight = 23, MaxWidth = 800, HorizontalAlignment = HorizontalAlignment.Left };
     }
 }

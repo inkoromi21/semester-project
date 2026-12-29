@@ -278,7 +278,7 @@ public partial class LinearSystemsView : UserControl
 
     private void SetOperationsEnabled(bool enabled)
     {
-        ExportGoogleSheets.IsEnabled = ImportGoogleSheets.IsEnabled = ExportExcel.IsEnabled = ImportExcel.IsEnabled = enabled;
+        ExchangeButton.IsEnabled = enabled;
         CalculateButton.IsEnabled = GenerateButton.IsEnabled = RandomFrom.IsEnabled = RandomTo.IsEnabled = Fractional.IsEnabled = enabled;
     }
 
