@@ -1,0 +1,155 @@
+<UserControl x:Class="DescentLab.DescentView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DescentLab"
+        Background="#F4F5F7"
+        Foreground="#20282F"
+        FontFamily="Segoe UI"
+        FontSize="15"
+        Language="ru-RU">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#C6CED6" />
+            <Setter Property="Padding" Value="11,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Box" CornerRadius="5" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#0870D9" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Box" Property="Opacity" Value=".65" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Box" Property="Opacity" Value=".48" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="7,5" />
+            <Setter Property="Margin" Value="0,3,0,7" />
+            <Setter Property="BorderBrush" Value="#BBC5CE" />
+            <Setter Property="MaxLength" Value="240" />
+        </Style>
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="21" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#CAD1D8" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Background="#F4F5F7">
+        <Menu DockPanel.Dock="Top" Background="White" Padding="12,4" FontSize="15">
+            <MenuItem Header="Данные">
+                <MenuItem Header="Волнистая поверхность" Click="LoadWaves" />
+                <MenuItem Header="Параболоид" Click="LoadExample" />
+                <MenuItem Header="Очистить" Click="Clear" />
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="Метод и ввод формул" Click="Help" />
+            </MenuItem>
+        </Menu>
+        <Grid Margin="18,14,15,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="302" />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,8,0">
+                    <TextBlock Text="Исходные данные" Style="{StaticResource Heading}" />
+                    <TextBox x:Name="Expression" AutomationProperties.Name="f(x, y, z)" TextWrapping="Wrap"
+                             MinLines="2" FontFamily="Consolas" VerticalContentAlignment="Center" />
+                    <UniformGrid Columns="3">
+                        <StackPanel Margin="0,0,5,0">
+                            <TextBlock Text="Начало X₀" />
+                            <TextBox x:Name="StartX" />
+                        </StackPanel>
+                        <StackPanel Margin="3,0,3,0">
+                            <TextBlock Text="Начало Y₀" />
+                            <TextBox x:Name="StartY" />
+                        </StackPanel>
+                        <StackPanel Margin="5,0,0,0">
+                            <TextBlock Text="Начало Z₀" />
+                            <TextBox x:Name="StartZ" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="0,0,5,0">
+                            <TextBlock Text="Шаг h" />
+                            <TextBox x:Name="FixedStep" ToolTip="Шаг поиска интервала минимума по каждой оси" />
+                        </StackPanel>
+                        <StackPanel Margin="5,0,0,0">
+                            <TextBlock Text="Точность ε" />
+                            <TextBox x:Name="Tolerance"
+                                     ToolTip="Ширина интервала уточнения и порог перемещения за полный цикл" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <TextBlock Text="Максимум итераций (1–50 000)" />
+                    <TextBox x:Name="Limit" />
+                    <UniformGrid Columns="2" Margin="0,2,0,10">
+                        <Button Margin="0,0,5,0" Background="#086CD7" Foreground="White" BorderBrush="#086CD7"
+                                FontWeight="SemiBold" Content="Рассчитать" Click="Calculate" IsDefault="True" />
+                        <Button Margin="5,0,0,0" Content="Очистить" Click="Clear" />
+                    </UniformGrid>
+                    <TextBlock Text="Результаты" Style="{StaticResource Heading}" />
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="●  Найденная точка" Foreground="#0769C9" FontWeight="SemiBold" />
+                            <TextBlock x:Name="Answer" TextWrapping="Wrap" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <Border Grid.Column="1" BorderBrush="#DFE4E9" BorderThickness="1,0,0,0" />
+            <Border Grid.Column="2" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Сброс вида" Click="Reset" />
+                        <Button DockPanel.Dock="Right" Content="Вид сверху" Margin="0,0,8,0" Click="TopView" />
+                        <TextBlock Text="Поверхность" FontSize="17" FontWeight="SemiBold"
+                                   VerticalAlignment="Center" />
+                    </DockPanel>
+                    <local:Surface x:Name="Plot" Grid.Row="1" ClipToBounds="True" />
+                    <WrapPanel Grid.Row="2" HorizontalAlignment="Center" Margin="0,4,0,9">
+                        <TextBlock x:Name="Slice" Foreground="#526679" Margin="0,0,16,0" />
+                        <TextBlock Foreground="#1169BE" Text="●  Старт     " />
+                        <TextBlock Foreground="#C85C08" Text="━  Проекция пути     " />
+                        <TextBlock Foreground="#06815F" Text="●  Текущая точка" />
+                    </WrapPanel>
+                    <DockPanel Grid.Row="3" Margin="0,3,0,7" x:Name="Controls">
+                        <Button Content="В начало" Click="First" />
+                        <Button x:Name="PlayButton" Content="Пуск" Width="86" Margin="6,0" Click="Play"
+                                Foreground="#086CD7" FontWeight="SemiBold" />
+                        <Button Content="‹" Width="38" Click="Previous" ToolTip="Предыдущий шаг" />
+                        <Button Content="›" Width="38" Margin="5,0" Click="Next" ToolTip="Следующий шаг" />
+                        <TextBlock x:Name="Count" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

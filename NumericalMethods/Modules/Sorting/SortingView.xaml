@@ -1,0 +1,145 @@
+<UserControl x:Class="NumericalMethods.Sorting.SortingView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="#F4F5F7" FontFamily="Segoe UI">
+  <UserControl.Resources>
+    <Style TargetType="GroupBox">
+      <Setter Property="Margin" Value="8" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="GroupBox">
+            <Border Style="{StaticResource Panel}" Padding="12">
+              <DockPanel>
+                <ContentPresenter DockPanel.Dock="Top" ContentSource="Header" TextElement.FontSize="16"
+                                  TextElement.FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <ContentPresenter/>
+              </DockPanel>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="BorderBrush" Value="#C9D3E4" />
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource ActionButton}">
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="Margin" Value="3" />
+    </Style>
+    <Style TargetType="DataGrid">
+      <Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="#E3E7ED"/>
+      <Setter Property="BorderBrush" Value="#D7DDE4"/>
+      <Setter Property="ColumnHeaderHeight" Value="25"/>
+      <Setter Property="RowHeight" Value="22"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Padding" Value="4"/>
+      <Setter Property="BorderBrush" Value="#B7C2CF"/>
+    </Style>
+    <DataTemplate DataType="{x:Type local:BarItem}" xmlns:local="clr-namespace:NumericalMethods.Sorting">
+      <Grid Width="{Binding Width}" Height="275" Margin="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*" />
+          <RowDefinition Height="34" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Height="{Binding Height}" Background="#0969DA"
+                VerticalAlignment="Bottom" CornerRadius="2,2,0,0" />
+        <TextBlock Grid.Row="1" Text="{Binding Label}" FontSize="9" TextAlignment="Center"
+                   TextWrapping="Wrap" Height="30" Margin="0,4,0,0" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+  <DockPanel>
+    <Grid Margin="10">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="354" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="204" />
+      </Grid.RowDefinitions>
+      <ScrollViewer Grid.RowSpan="2" Grid.Column="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="InputPanel">
+          <GroupBox Header="Исходные данные">
+            <StackPanel>
+              <DataGrid x:Name="NumbersGrid" Height="175" AutoGenerateColumns="False" CanUserAddRows="True" CanUserDeleteRows="True" Margin="0,8,0,4">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Число" Binding="{Binding ValueText, UpdateSourceTrigger=PropertyChanged}" Width="*">
+                    <DataGridTextColumn.EditingElementStyle>
+                      <Style TargetType="TextBox">
+                        <EventSetter Event="PreviewTextInput" Handler="NumberBoxPreviewTextInput" />
+                        <EventSetter Event="DataObject.Pasting" Handler="NumberBoxPasting" />
+                      </Style>
+                    </DataGridTextColumn.EditingElementStyle>
+                  </DataGridTextColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+              <Grid Margin="0,6,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0"><TextBlock Text="Количество" /><TextBox x:Name="CountBox" Text="20" /></StackPanel>
+                <StackPanel Grid.Column="1" Margin="5,0"><TextBlock Text="Минимум" /><TextBox x:Name="MinBox" Text="-100" /></StackPanel>
+                <StackPanel Grid.Column="2"><TextBlock Text="Максимум" /><TextBox x:Name="MaxBox" Text="100" /></StackPanel>
+              </Grid>
+              <Button Content="Сгенерировать набор" Click="GenerateClick" HorizontalAlignment="Left" Margin="0,8,0,0" />
+              <TextBlock Text="Загрузка данных" FontWeight="SemiBold" Margin="0,10,0,2" />
+              <WrapPanel>
+                <Button Content="Загрузить из файла" Click="ImportFileClick" Margin="0,0,4,0" />
+                <Button Content="Загрузить Google Таблицу" Click="ImportGoogleClick" Margin="0" />
+              </WrapPanel>
+              <Button Content="Очистить данные" Click="ClearClick" HorizontalAlignment="Left" Margin="0,6,0,0" />
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Алгоритмы">
+            <StackPanel>
+              <CheckBox x:Name="BubbleCheck" Content="Пузырьковая сортировка" IsChecked="True" />
+              <CheckBox x:Name="InsertionCheck" Content="Сортировка вставками" IsChecked="True" />
+              <CheckBox x:Name="ShakerCheck" Content="Шейкерная сортировка" IsChecked="True" />
+              <CheckBox x:Name="QuickCheck" Content="Быстрая сортировка" IsChecked="True" />
+              <CheckBox x:Name="BogoCheck" Content="BOGO-сортировка" />
+              <WrapPanel Margin="0,6,0,0">
+                <TextBlock Text="Лимит BOGO:" VerticalAlignment="Center" />
+                <TextBox x:Name="BogoLimitBox" Text="100000" Width="100" Margin="6,0,0,0" />
+              </WrapPanel>
+            </StackPanel>
+          </GroupBox>
+          <GroupBox Header="Параметры">
+            <StackPanel>
+              <RadioButton x:Name="AscendingRadio" Content="По возрастанию" IsChecked="True" />
+              <RadioButton x:Name="DescendingRadio" Content="По убыванию" />
+              <CheckBox x:Name="AnimationCheck" Content="Показывать анимацию" IsChecked="True" />
+              <TextBlock x:Name="StatusText" Text="Готово к работе" Foreground="#285B35" Margin="0,10,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+          </GroupBox>
+          <Button Content="Запустить сортировку" Click="RunClick" Background="#0969DA" Foreground="White"
+                  BorderBrush="#1B3965" FontWeight="SemiBold" HorizontalAlignment="Stretch" Margin="8,4" />
+        </StackPanel>
+      </ScrollViewer>
+      <GroupBox Grid.Column="1" Header="Визуализация сортировки">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <DockPanel><Button DockPanel.Dock="Right" x:Name="StopButton" Visibility="Collapsed" Content="Остановить" Click="StopClick"/>
+          <TextBlock x:Name="ChartTitleText" TextWrapping="Wrap" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" /></DockPanel>
+          <ScrollViewer x:Name="ChartScrollViewer" Grid.Row="1" HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Disabled" SizeChanged="ChartScrollViewerSizeChanged">
+            <ItemsControl x:Name="ChartBars" ItemsSource="{Binding Bars}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            </ItemsControl>
+          </ScrollViewer>
+        </Grid>
+      </GroupBox>
+      <GroupBox Grid.Row="1" Grid.Column="1" Header="Результаты измерений">
+        <DataGrid x:Name="ResultsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Алгоритм" Binding="{Binding AlgorithmName}" Width="1.25*" />
+            <DataGridTextColumn Header="Чисел" Binding="{Binding ElementCount}" Width="60" />
+            <DataGridTextColumn Header="Время, мс" Binding="{Binding ElapsedMilliseconds, StringFormat={}{0:F4}}" Width="90" />
+            <DataGridTextColumn Header="Итераций" Binding="{Binding IterationCount}" Width="90" />
+            <DataGridTextColumn Header="Результат" Binding="{Binding Status}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </GroupBox>
+    </Grid>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <IncludeWindowsSDKRefFrameworkReferences>false</IncludeWindowsSDKRefFrameworkReferences>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/Lucide-LICENSE.txt" LogicalName="LucideLicense"/>
+    <PackageReference Include="ClosedXML" Version="[0.105.1]" />
+    <PackageReference Include="ScottPlot.WPF" Version="5.1.59" />
+    <PackageReference Include="Google.Apis.Auth" Version="[1.79.0]" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="[10.0.0]" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(UiCheck)' == 'true'">
+    <DefineConstants>$(DefineConstants);UI_CHECK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UiCheck)' == 'true'">
+    <Compile Include="../NumericalMethods.Tests/UiCheck.cs" />
+  </ItemGroup>
+</Project>

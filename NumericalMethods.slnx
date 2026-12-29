@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="NumericalMethods/NumericalMethods.csproj" />
+  <Project Path="NumericalMethods.Tests/NumericalMethods.Tests.csproj" />
+</Solution>

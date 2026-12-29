@@ -1,0 +1,258 @@
+<UserControl x:Class="IntegralLab.IntegralView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:IntegralLab"
+    Background="#F4F5F7" Foreground="#20252B" FontFamily="Segoe UI" FontSize="14"
+    TextOptions.TextFormattingMode="Display" PreviewKeyDown="OnWindowKeyDown">
+  <UserControl.Resources>
+    <Style TargetType="Label">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0,0,0,6"/>
+      <Setter Property="Foreground" Value="#374151"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#C9CED6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#20252B"/>
+      <Setter Property="BorderBrush" Value="#C9CED6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="buttonBorder" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"
+                Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                  RecognizesAccessKey="True"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="buttonBorder" Property="Opacity" Value="0.8"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="buttonBorder" Property="Opacity" Value="0.6"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="buttonBorder" Property="BorderBrush" Value="#2563EB"/>
+                <Setter TargetName="buttonBorder" Property="BorderThickness" Value="2"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="MethodSwitch" TargetType="RadioButton">
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#20252B"/>
+      <Setter Property="BorderBrush" Value="#C9CED6"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="switchBorder" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="#0969DA"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#0969DA"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="switchBorder" Property="Opacity" Value="0.8"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="switchBorder" Property="BorderThickness" Value="2"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+  <Grid Margin="18">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="300"/>
+      <ColumnDefinition Width="20"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="sidebarView">
+      <StackPanel Margin="6,4,8,4" x:Name="sidebarContent">
+        <TextBlock Text="Параметры" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,10"/>
+        <Label Content="Функция f(x)" Target="{Binding ElementName=formulaText}"/>
+        <TextBox x:Name="formulaText" Text="x^2+2*x-6" Margin="0,0,0,10"
+            TextChanged="OnInputChanged"/>
+        <Label Content="Границы интегрирования" Target="{Binding ElementName=aText}"/>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <Label Content="Нижняя a" Target="{Binding ElementName=aText}"/>
+            <TextBox x:Name="aText" Text="-2" TextChanged="OnInputChanged"
+                AutomationProperties.Name="Нижняя граница a"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <Label Content="Верхняя b" Target="{Binding ElementName=bText}"/>
+            <TextBox x:Name="bText" Text="3" TextChanged="OnInputChanged"
+                AutomationProperties.Name="Верхняя граница b"/>
+          </StackPanel>
+        </Grid>
+        <Grid Margin="0,0,0,10">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <RadioButton x:Name="accuracyMode" Content="По точности" IsChecked="True" GroupName="CalculationMode"
+              Style="{StaticResource MethodSwitch}" Checked="OnCalculationModeChanged"/>
+          <RadioButton x:Name="panelsMode" Grid.Column="2" Content="По разбиениям" GroupName="CalculationMode"
+              Style="{StaticResource MethodSwitch}" Checked="OnCalculationModeChanged"/>
+        </Grid>
+        <StackPanel x:Name="accuracyInput">
+          <Label Content="Знаков после запятой (0–15)" Target="{Binding ElementName=digitsText}"/>
+          <TextBox x:Name="digitsText" Text="3" Margin="0,0,0,10" TextChanged="OnInputChanged"
+              AutomationProperties.Name="Количество знаков после запятой"
+              ToolTip="Целое число от 0 до 15. Достижение точности зависит от задачи и ограничений double."/>
+        </StackPanel>
+        <StackPanel x:Name="panelsInput" Visibility="Collapsed">
+          <Label Content="Количество разбиений" Target="{Binding ElementName=panelsText}"/>
+          <TextBox x:Name="panelsText" Text="100" Margin="0,0,0,10" TextChanged="OnInputChanged"
+              AutomationProperties.Name="Количество разбиений"/>
+        </StackPanel>
+        <StackPanel Margin="0,0,0,12">
+            <DockPanel Margin="0,0,0,5">
+              <Button x:Name="generateButton" DockPanel.Dock="Right" Width="27" Height="22"
+                  Padding="0" Content="↻" ToolTip="Случайный пример" Click="OnGenerateClick"
+                  AutomationProperties.Name="Случайный пример"/>
+              <Label Content="Методы" Margin="0"/>
+            </DockPanel>
+            <CheckBox x:Name="leftRectangleBox" Content="Левые прямоугольники" Checked="OnInputChanged" Unchecked="OnInputChanged" />
+            <CheckBox x:Name="rightRectangleBox" Content="Правые прямоугольники" Checked="OnInputChanged" Unchecked="OnInputChanged" />
+            <CheckBox x:Name="midpointBox" Content="Средние прямоугольники" IsChecked="True"
+                Checked="OnInputChanged" Unchecked="OnInputChanged"/>
+            <CheckBox x:Name="trapezoidBox" Content="Трапеции" IsChecked="True"
+                Checked="OnInputChanged" Unchecked="OnInputChanged"/>
+            <CheckBox x:Name="simpsonBox" Content="Симпсон" IsChecked="True"
+                Checked="OnInputChanged" Unchecked="OnInputChanged"/>
+        </StackPanel>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Button x:Name="solveButton" Content="Рассчитать" Click="OnSolveClick"
+              IsDefault="True" Background="#0969DA" Foreground="White"
+              BorderBrush="#0969DA" FontWeight="SemiBold"/>
+          <Button x:Name="clearButton" Grid.Column="2" Content="Очистить" Click="OnClearClick"/>
+          <Button x:Name="cancelButton" Grid.ColumnSpan="3" Content="Отменить" Click="OnCancelClick"
+              Visibility="Collapsed"/>
+        </Grid>
+        <TextBlock Text="Результаты" FontSize="18" FontWeight="SemiBold" Margin="0,16,0,8"/>
+        <StackPanel x:Name="mainResultsPanel">
+          <Border x:Name="leftResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
+              CornerRadius="5" Padding="8" Margin="0,0,0,6" Visibility="Collapsed">
+            <StackPanel><TextBlock Text="Левые прямоугольники" FontWeight="SemiBold"/>
+              <TextBlock x:Name="leftResult" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="rightResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
+              CornerRadius="5" Padding="8" Margin="0,0,0,6" Visibility="Collapsed">
+            <StackPanel><TextBlock Text="Правые прямоугольники" FontWeight="SemiBold"/>
+              <TextBlock x:Name="rightResult" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="midpointResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
+              CornerRadius="5" Padding="8" Margin="0,0,0,6" Visibility="Collapsed">
+            <StackPanel><TextBlock Text="Средние прямоугольники" FontWeight="SemiBold"/>
+              <TextBlock x:Name="midpointResult" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="trapezoidResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
+              CornerRadius="5" Padding="8" Margin="0,0,0,6" Visibility="Collapsed">
+            <StackPanel><TextBlock Text="Трапеции" FontWeight="SemiBold"/>
+              <TextBlock x:Name="trapezoidResult" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="simpsonResultBlock" Background="White" BorderBrush="#D5D9DF" BorderThickness="1"
+              CornerRadius="5" Padding="8" Visibility="Collapsed">
+            <StackPanel><TextBlock Text="Симпсон" FontWeight="SemiBold"/>
+              <TextBlock x:Name="simpsonResult" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <TextBlock x:Name="statusText" TextWrapping="Wrap" Foreground="#6B7280"
+            Margin="0,8,0,0" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="warningText" TextWrapping="Wrap" Foreground="#8A5A00"
+            Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="errorText" TextWrapping="Wrap" Foreground="Firebrick"
+            Margin="0,6,0,0" AutomationProperties.LiveSetting="Assertive"/>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Column="2" Background="White" BorderBrush="#D5D9DF"
+        BorderThickness="1" CornerRadius="5" Padding="10">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+          <local:IntegralPlot x:Name="plotSurface"
+              AutomationProperties.Name="График функции"
+              ToolTip="Колесо — масштаб; перетаскивание левой кнопкой — перемещение"/>
+          <TextBlock x:Name="emptyPlotText" Text="Введите данные и нажмите «Рассчитать»."
+              Foreground="#6B7280" HorizontalAlignment="Center" VerticalAlignment="Center"
+              TextWrapping="Wrap" Margin="20" IsHitTestVisible="False"/>
+        </Grid>
+        <Border Grid.Row="1" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0"
+            Margin="0,10,0,0" Padding="0,12,0,0">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="3*"/>
+              <ColumnDefinition Width="8"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="8"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="#D5D9DF" BorderThickness="1" CornerRadius="5" Padding="3">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <RadioButton x:Name="leftMethod" GroupName="PlotMethod" Content="Левые"
+                    ToolTip="Левые прямоугольники" AutomationProperties.Name="Левые прямоугольники"
+                    Style="{StaticResource MethodSwitch}" Checked="OnPlotMethodChecked"/>
+                <RadioButton x:Name="rightMethod" Grid.Column="1" GroupName="PlotMethod" Content="Правые"
+                    ToolTip="Правые прямоугольники" AutomationProperties.Name="Правые прямоугольники"
+                    Style="{StaticResource MethodSwitch}" Checked="OnPlotMethodChecked"/>
+                <RadioButton x:Name="midpointMethod" Grid.Column="2" GroupName="PlotMethod" Content="Средние"
+                    ToolTip="Средние прямоугольники" AutomationProperties.Name="Средние прямоугольники"
+                    Style="{StaticResource MethodSwitch}" Checked="OnPlotMethodChecked"/>
+              </Grid>
+            </Border>
+            <RadioButton x:Name="trapezoidMethod" Grid.Column="2" GroupName="PlotMethod" Content="Трапеции"
+                Style="{StaticResource MethodSwitch}" Checked="OnPlotMethodChecked"/>
+            <RadioButton x:Name="simpsonMethod" Grid.Column="4" GroupName="PlotMethod" Content="Симпсон"
+                Style="{StaticResource MethodSwitch}" Checked="OnPlotMethodChecked"/>
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,82 @@
+<UserControl x:Class="NumericalMethods.SearchView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:plot="clr-namespace:NumericalMethods.Newton">
+ <UserControl.Resources>
+  <Style TargetType="Button" BasedOn="{StaticResource ActionButton}"/>
+  <Style TargetType="TextBox">
+   <Setter Property="Height" Value="32"/>
+   <Setter Property="Padding" Value="8,4"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Margin" Value="0,3,0,7"/>
+   <Setter Property="BorderBrush" Value="#B7C2CF"/>
+   <EventSetter Event="TextChanged" Handler="Changed"/>
+  </Style>
+ </UserControl.Resources>
+ <Grid Margin="16,8,16,16">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="318"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Style="{StaticResource Panel}" Padding="0">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="16,12">
+     <StackPanel x:Name="Parameters">
+      <TextBlock Text="Параметры" Style="{StaticResource Heading}" Margin="0,0,0,10"/>
+      <TextBlock Text="Функция f(x)"/>
+      <TextBox x:Name="Formula" Text="x^2-4"/>
+      <UniformGrid Columns="2">
+       <StackPanel Margin="0,0,8,0"><TextBlock Text="Граница a"/><TextBox x:Name="Left" Text="0"/></StackPanel>
+       <StackPanel Margin="8,0,0,0"><TextBlock Text="Граница b"/><TextBox x:Name="Right" Text="3"/></StackPanel>
+      </UniformGrid>
+      <TextBlock Text="Знаков после запятой"/>
+      <TextBox x:Name="Digits" Text="3" ToolTip="Целое число от 0 до 15"/>
+      <StackPanel x:Name="Modes" RadioButton.Checked="Changed">
+       <TextBlock Text="Что найти" Style="{StaticResource Heading}" Margin="0,2,0,5"/>
+       <RadioButton Content="Корень" IsChecked="True" Margin="0,2"/>
+       <RadioButton x:Name="Minimum" Content="Минимум" Margin="0,2"/>
+       <RadioButton x:Name="Maximum" Content="Максимум" Margin="0,2"/>
+      </StackPanel>
+      <UniformGrid Columns="2" Margin="0,12,0,0">
+       <Button Style="{StaticResource Primary}" Content="Рассчитать" Click="Calculate" Margin="0,0,4,0"/>
+       <Button Content="Очистить" Click="Clear" Margin="4,0,0,0"/>
+      </UniformGrid>
+      <Button x:Name="PlotOnly" Content="Построить график" Click="Calculate" Margin="0,8,0,0"/>
+     </StackPanel>
+     <Button x:Name="Cancel" Content="Остановить" Click="CancelClick" Visibility="Collapsed"/>
+     <TextBlock Text="Результаты" Style="{StaticResource Heading}" Margin="0,12,0,5"/>
+     <TextBlock x:Name="Answer" TextWrapping="Wrap" FontWeight="SemiBold"/>
+     <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="#485565" Margin="0,4,0,6"/>
+     <DataGrid x:Name="History" IsReadOnly="True" AutoGenerateColumns="False" MaxHeight="186" HeadersVisibility="Column"
+       SelectionChanged="Selected" SelectionMode="Single" CanUserSortColumns="False" CanUserReorderColumns="False"
+       GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#DFE4EC" Background="White" BorderBrush="#CDD4DF" RowHeight="26">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Шаг" Binding="{Binding Index}" Width="44"/>
+       <DataGridTextColumn Header="x" Binding="{Binding X}" Width="*"/>
+       <DataGridTextColumn Header="f(x)" Binding="{Binding Y}" Width="*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+  <Border Grid.Column="2" Style="{StaticResource Panel}">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top">
+     <Button DockPanel.Dock="Right" Content="Сброс масштаба" Click="Reset"/>
+     <TextBlock Style="{StaticResource Heading}" Text="График функции" VerticalAlignment="Center"/>
+    </DockPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <TextBlock x:Name="Details" TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,12"/>
+     <UniformGrid Columns="4">
+      <Button Content="Назад" x:Name="Back" Click="Previous" Margin="2,0"/>
+      <TextBlock x:Name="Counter" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Button Content="Далее" x:Name="Forward" Click="Next" Style="{StaticResource Primary}" Margin="2,0"/>
+      <Button Content="К результату" x:Name="End" Click="Last" Padding="4" Margin="2,0"/>
+     </UniformGrid>
+    </StackPanel>
+    <WrapPanel DockPanel.Dock="Top" Margin="0,6,0,0">
+     <TextBlock Text="Функция" Foreground="#0969DA" Margin="0,0,16,0"/>
+     <TextBlock x:Name="Guide" Foreground="#AC5800" Margin="0,0,16,0"/>
+     <TextBlock Text="Результат" Foreground="ForestGreen"/>
+    </WrapPanel>
+    <plot:PlotControl x:Name="Plot" KeyDown="PlotKey"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+</UserControl>
